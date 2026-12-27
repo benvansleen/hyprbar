@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    systems.url = "github:nix-systems/default";
 
     ags = {
       url = "github:aylur/ags";
@@ -19,13 +18,12 @@
       self,
       nixpkgs,
       ags,
-      systems,
       pre-commit-hooks,
     }:
     let
       eachSystem =
         f:
-        nixpkgs.lib.genAttrs (import systems) (
+        nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
           system:
           f {
             inherit system;
