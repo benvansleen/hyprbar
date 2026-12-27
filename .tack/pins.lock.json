@@ -1,0 +1,34 @@
+{
+  "$declared": {
+    "ags": "github:aylur/ags",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "pre-commit-hooks": "github:cachix/git-hooks.nix"
+  },
+  "ags": {
+    "type": "github",
+    "owner": "aylur",
+    "repo": "ags",
+    "rev": "e169694390548dfd38ff40f1ef2163d6c3ffe3ea",
+    "narHash": "sha256-ak+lgFiYE5PHByN1/BRkO5JP498hno6Ix24C1Qf/vec=",
+    "lastModified": 1764289441,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "fb7944c166a3b630f177938e478f0378e64ce108",
+    "narHash": "sha256-EgE0pxsrW9jp9YFMkHL9JMXxcqi/OoumPJYwf+Okucw=",
+    "lastModified": 1767379071,
+    "public": true
+  },
+  "pre-commit-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "f0927703b7b1c8d97511c4116eb9b4ec6645a0fa",
+    "narHash": "sha256-6MkqajPICgugsuZ92OMoQcgSHnD6sJHwk8AxvMcIgTE=",
+    "lastModified": 1767281941,
+    "public": true
+  }
+}

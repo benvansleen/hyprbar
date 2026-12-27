@@ -1,33 +1,16 @@
 {
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    ags = {
-      url = "github:aylur/ags";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    pre-commit-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   outputs =
-    {
-      self,
-      nixpkgs,
-      ags,
-      pre-commit-hooks,
-    }:
+    { self, ... }@args:
     let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+
       eachSystem =
         f:
-        nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
+        inputs.nixpkgs.lib.genAttrs inputs.nixpkgs.lib.systems.flakeExposed (
           system:
           f {
             inherit system;
-            pkgs = nixpkgs.legacyPackages.${system};
+            pkgs = inputs.nixpkgs.legacyPackages.${system};
           }
         );
     in
@@ -35,12 +18,12 @@
       packages = eachSystem (
         { pkgs, system }:
         {
-          default = pkgs.callPackage ./nix/package.nix { inherit ags; };
+          default = pkgs.callPackage ./nix/package.nix { inherit (inputs) ags; };
 
           watch =
             with pkgs;
             let
-              ags-bin = lib.getExe (ags.packages.${system}.default);
+              ags-bin = lib.getExe ags.packages.${system}.default;
               notifdPkg = ags.packages.${system}.notifd;
               notifdSchemaDir = "${notifdPkg}/share/gsettings-schemas/${notifdPkg.name}/glib-2.0/schemas";
               notifdTypelibDir = "${notifdPkg}/lib/girepository-1.0";
@@ -74,10 +57,11 @@
         { system, pkgs }:
         {
           default = pkgs.mkShell {
+            inputsFrom = [
+              self.packages.${system}.default
+              self.checks.${system}.pre-commit-check
+            ];
             buildInputs = with pkgs; [
-              self.packages.${system}.default.buildInputs
-              self.packages.${system}.default.nativeBuildInputs
-              self.checks.${system}.pre-commit-check.enabledPackages
               typescript-language-server
               oxlint
             ];
@@ -87,10 +71,10 @@
       );
 
       checks = eachSystem (
-        { system, ... }:
+        { system, pkgs }:
         {
-          pre-commit-check = pre-commit-hooks.lib.${system}.run {
-            src = ./.;
+          pre-commit-check = inputs.pre-commit-hooks.lib.${system}.run {
+            src = pkgs.lib.cleanSource ./.;
             hooks = {
               prettier.enable = true;
               deadnix.enable = true;
