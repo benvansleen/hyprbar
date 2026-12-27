@@ -54,7 +54,7 @@ function loadToHistogramBar(load: number): HistogramBar {
 function CpuBar({ index }: { index: number }): JSX.Element {
   const label = cpuLoads((loads) => loadToHistogramBar(loads[index] ?? 0));
   const cssClass = cpuLoads((loads) =>
-    (loads[index] ?? 0) > 80 ? "critical" : "",
+    (loads[index] ?? 0) > 80 ? "cpu-high" : "",
   );
 
   return <label label={label} class={cssClass((c) => `cpu-bar ${c}`)} />;
