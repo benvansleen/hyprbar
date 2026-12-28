@@ -4,7 +4,7 @@ recomposable = true
 [inputs]
 ags.url = "github:aylur/ags"
 nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"
-pre-commit-hooks.url = "github:cachix/git-hooks.nix"
+git-hooks.url = "github:cachix/git-hooks.nix"
 
 [all_follow]
 nixpkgs = "nixpkgs"

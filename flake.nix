@@ -59,13 +59,13 @@
           default = pkgs.mkShell {
             inputsFrom = [
               self.packages.${system}.default
-              self.checks.${system}.pre-commit-check
+              self.checks.${system}.git-hooks
             ];
             buildInputs = with pkgs; [
               typescript-language-server
               oxlint
             ];
-            shellHook = self.checks.${system}.pre-commit-check.shellHook;
+            shellHook = self.checks.${system}.git-hooks.shellHook;
           };
         }
       );
@@ -73,13 +73,13 @@
       checks = eachSystem (
         { system, pkgs }:
         {
-          pre-commit-check = inputs.pre-commit-hooks.lib.${system}.run {
+          git-hooks = inputs.git-hooks.lib.${system}.run {
             src = pkgs.lib.cleanSource ./.;
             hooks = {
-              prettier.enable = true;
               deadnix.enable = true;
+              nixfmt.enable = true;
+              prettier.enable = true;
               ripsecrets.enable = true;
-              nixfmt-rfc-style.enable = true;
             };
           };
         }

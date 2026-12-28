@@ -1,34 +1,34 @@
 {
   "$declared": {
     "ags": "github:aylur/ags",
-    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
-    "pre-commit-hooks": "github:cachix/git-hooks.nix"
+    "git-hooks": "github:cachix/git-hooks.nix",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable"
   },
   "ags": {
     "type": "github",
     "owner": "aylur",
     "repo": "ags",
-    "rev": "e169694390548dfd38ff40f1ef2163d6c3ffe3ea",
-    "narHash": "sha256-ak+lgFiYE5PHByN1/BRkO5JP498hno6Ix24C1Qf/vec=",
-    "lastModified": 1764289441,
+    "rev": "bbee2f18939f1ec7ff720e717cf305e73635628f",
+    "narHash": "sha256-tM3s7CX+tgxlYW0Sk3nzVThg2MHn08foIuMxABupxIs=",
+    "lastModified": 1775689345,
+    "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "fb7944c166a3b630f177938e478f0378e64ce108",
-    "narHash": "sha256-EgE0pxsrW9jp9YFMkHL9JMXxcqi/OoumPJYwf+Okucw=",
-    "lastModified": 1767379071,
-    "public": true
-  },
-  "pre-commit-hooks": {
-    "type": "github",
-    "owner": "cachix",
-    "repo": "git-hooks.nix",
-    "rev": "f0927703b7b1c8d97511c4116eb9b4ec6645a0fa",
-    "narHash": "sha256-6MkqajPICgugsuZ92OMoQcgSHnD6sJHwk8AxvMcIgTE=",
-    "lastModified": 1767281941,
+    "rev": "08188e72276848880a783b2a36619fe3766f3173",
+    "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+    "lastModified": 1798271609,
     "public": true
   }
 }
